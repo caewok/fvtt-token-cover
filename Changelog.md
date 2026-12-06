@@ -1,4 +1,8 @@
-# 14.0.1
+## 14.0.2
+Fix error and failing cover when on hex maps.
+Update libGeometry to v0.7.4.
+
+## 14.0.1
 Update libGeometry to v0.7.1.
 - Fix for point los test in region holes.
 - Support for region grid shapes.
