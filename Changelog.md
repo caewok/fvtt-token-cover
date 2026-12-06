@@ -1,5 +1,6 @@
 ## 14.0.2
-Update libGeometry to v0.7.2
+Fix error and failing cover when on hex maps.
+Update libGeometry to v0.7.4.
 
 ## 14.0.1
 Update libGeometry to v0.7.1.
