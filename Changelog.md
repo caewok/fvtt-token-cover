@@ -1,3 +1,8 @@
+## 14.0.3
+Fix undefined error when Viewpoint tried to get mid-points.
+Fix errors when using hex grids.
+Update libGeometry to v0.7.6.
+
 ## 14.0.2
 Fix error and failing cover when on hex maps.
 Update libGeometry to v0.7.4.
