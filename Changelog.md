@@ -1,3 +1,6 @@
+## 14.0.4
+Import ATV fix for undefined error re ring.sides.
+
 ## 14.0.3
 Fix error and failing cover when on hex maps.
 Update libGeometry to v0.7.4.
