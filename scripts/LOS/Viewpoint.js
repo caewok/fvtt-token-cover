@@ -91,11 +91,11 @@ export class Viewpoint {
    * @param {InternalPoints} ip
    * @param {{x:number,y:number}} dir    Direction from this token toward the other token
    * @param {number|null} [previous]     Last choice; kept unless another side is clearly better
-   * @returns {number} Index into ip.middle.sides.
+   * @returns {number} Index into ip.middle.mids.
    */
   static findFacingSide(ip, dir, previous = null) {
     const c = ip.center;
-    const sides = ip.middle.sides;
+    const sides = ip.middle.mids;
     const len = Math.hypot(dir.x, dir.y);
     const ux = len > 1e-08 ? dir.x / len : 0;   // Overlapping tokens: arbitrary but fixed.
     const uy = len > 1e-08 ? dir.y / len : 1;
@@ -116,14 +116,14 @@ export class Viewpoint {
   }
 
   /**
-   * Partition corner and side indices into facing / mid / back. Counts never depend on the angle.
+   * Partition corner and mids indices into facing / middle / back. Counts never depend on the angle.
    * @param {InternalPoints} ip
    * @param {number} facingSide
    */
   static classifyPoints(ip, facingSide) {
     const c = ip.center;
     const corners = ip.middle.corners;
-    const sides = ip.middle.sides;
+    const sides = ip.middle.mids;
     const unit = pt => {
       const vx = pt.x - c.x;
       const vy = pt.y - c.y;
@@ -229,7 +229,7 @@ export class Viewpoint {
     for ( const [, ring, zInset] of elevations ) {
       if ( useCenter ) out.push(place(c, zInset, ring.corners[0].z));
       for ( const i of cornerIdx ) out.push(place(ring.corners[i], zInset));
-      for ( const i of sideIdx ) out.push(place(ring.sides[i], zInset));
+      for ( const i of sideIdx ) out.push(place(ring.mids[i], zInset));
     }
     return out;
   }
